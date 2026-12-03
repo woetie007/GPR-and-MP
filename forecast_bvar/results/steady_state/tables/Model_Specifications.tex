@@ -1,0 +1,27 @@
+\begin{table}[!h]
+\centering
+\caption{\label{tab:fc_specs_steady_state}BVAR(12) forecasting models: steady-state BVAR (GLP tightness and COVID scaling, steady-state prior)}
+\centering
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{
+\fontsize{9}{11}\selectfont
+\begin{threeparttable}
+\begin{tabular}[t]{lllllll}
+\toprule
+Model & Variables & Own-lag prior mean & First sample & T (first / last origin) & Median max. root & Draws with root $>1.01$ (\%)\\
+\midrule
+Levels, EONIA/€STR 3M & Log\_IP, Log\_HICP, Log\_Oil, Spliced\_EONIA\_3M & 1, 1, 1, 1 & 2000:M01 & 218 / 300 & 0.9959 & 8.0\\
+Levels, Shadow-rate adj. policy rate & Log\_IP, Log\_HICP, Log\_Oil, True\_Policy\_Rate & 1, 1, 1, 1 & 2000:M01 & 218 / 300 & 1.0065 & 32.5\\
+First differences, EONIA/€STR 3M & df\_IP, df\_HICP, Log\_Oil, Spliced\_EONIA\_3M & 0, 0, 1, 1 & 2000:M01 & 218 / 300 & 0.9837 & 1.0\\
+First differences, Shadow-rate adj. policy rate & df\_IP, df\_HICP, Log\_Oil, True\_Policy\_Rate & 0, 0, 1, 1 & 2000:M01 & 218 / 300 & 1.0033 & 19.8\\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item \textit{Notes:} 
+\item Steady-state BVAR (Villani, 2009): VAR(12) in deviations from the steady state; Minnesota tightness and COVID-19 scaling from the GLP-BVAR at the same origin.
+\item Steady-state prior: inflation 2% p.a. (s.d. 0.25), IP growth 0.5% (s.d. 1), policy rate 2% (s.d. 0.75); levels specifications with a linear trend in log IP and log HICP.
+\item Gibbs sampler: 2000 burn-in, 4000 saved draws (every 2-th).
+\item Max. root: largest modulus of the companion matrix per posterior draw (median over draws and origins).
+\item Variables are log levels $times$ 100 (Log_), first differences of those (df_) or rates in percent.
+\end{tablenotes}
+\end{threeparttable}}
+\end{table}

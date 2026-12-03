@@ -1,0 +1,30 @@
+\begin{table}[!h]
+\centering
+\caption{\label{tab:fc_compare}Relative RMSE of year-on-year inflation forecasts: GLP-BVAR vs steady-state BVAR (random walk = 1)}
+\centering
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{
+\fontsize{9}{11}\selectfont
+\begin{threeparttable}
+\begin{tabular}[t]{lcccccc}
+\toprule
+\multicolumn{1}{c}{ } & \multicolumn{6}{c}{Forecast horizon (months)} \\
+\cmidrule(l{3pt}r{3pt}){2-7}
+Model & $h=1$ & $h=3$ & $h=6$ & $h=12$ & $h=24$ & $h=36$\\
+\midrule
+Levels, EONIA/€STR 3M -- GLP & 0.724 & 0.709 & 0.724 & 0.868 & 0.714 & 0.757\\
+Levels, EONIA/€STR 3M -- steady state & 0.747 & 0.766 & 0.797 & 0.940 & 0.731 & 0.754\\
+Levels, Shadow-rate adj. policy rate -- GLP & 0.729 & 0.732 & 0.750 & 0.895 & 0.750 & 0.804\\
+Levels, Shadow-rate adj. policy rate -- steady state & 0.743 & 0.759 & 0.789 & 0.936 & 0.780 & 0.842\\
+First differences, EONIA/€STR 3M -- GLP & 0.759 & 0.779 & 0.808 & 0.921 & 0.709 & 0.751\\
+First differences, EONIA/€STR 3M -- steady state & 0.759 & 0.770 & 0.797 & 0.905 & 0.689 & 0.729\\
+First differences, Shadow-rate adj. policy rate -- GLP & 0.747 & 0.769 & 0.793 & 0.915 & 0.757 & 0.813\\
+First differences, Shadow-rate adj. policy rate -- steady state & 0.750 & 0.776 & 0.802 & 0.928 & 0.770 & 0.840\\
+Random walk & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000\\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item \textit{Notes:} 
+\item Point forecast: posterior predictive median. Random walk: last observed inflation rate.
+\end{tablenotes}
+\end{threeparttable}}
+\end{table}

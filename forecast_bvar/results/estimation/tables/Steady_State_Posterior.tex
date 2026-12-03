@@ -1,0 +1,41 @@
+\begin{table}[!h]
+\centering
+\caption{\label{tab:fc_steady}Posterior steady state of the steady-state BVAR at selected forecast origins}
+\centering
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{
+\fontsize{8}{10}\selectfont
+\begin{threeparttable}
+\begin{tabular}[t]{lllll}
+\toprule
+Model & Origin & Inflation (\% p.a.) & IP growth (\% p.a.) & Policy rate (\%)\\
+\midrule
+Levels, EONIA/€STR 3M & 2019:M02 & 1.48 [1.37, 1.73] & 1.19 [0.72, 1.53] & 1.32 [0.76, 2.07]\\
+Levels, EONIA/€STR 3M & 2020:M02 & 1.55 [1.39, 1.81] & 1.17 [0.73, 1.56] & 1.44 [0.80, 2.24]\\
+Levels, EONIA/€STR 3M & 2020:M12 & 1.46 [1.34, 1.78] & 1.18 [0.87, 1.51] & 1.25 [0.65, 2.12]\\
+Levels, EONIA/€STR 3M & 2022:M12 & 1.84 [1.66, 2.04] & 0.35 [-0.14, 0.75] & 1.50 [0.84, 2.29]\\
+Levels, EONIA/€STR 3M & 2025:M12 & 1.94 [1.85, 2.04] & 0.40 [0.21, 0.59] & 1.36 [0.80, 2.10]\\
+Levels, Shadow-rate adj. policy rate & 2019:M02 & 1.87 [1.74, 2.03] & 1.09 [0.27, 1.91] & 2.33 [1.59, 3.04]\\
+Levels, Shadow-rate adj. policy rate & 2020:M02 & 1.81 [1.68, 1.95] & 1.29 [0.55, 2.06] & 2.24 [1.53, 2.98]\\
+Levels, Shadow-rate adj. policy rate & 2020:M12 & 1.88 [1.74, 2.05] & 1.44 [0.68, 2.12] & 2.27 [1.52, 3.02]\\
+Levels, Shadow-rate adj. policy rate & 2022:M12 & 1.95 [1.85, 2.07] & 0.19 [-0.41, 0.82] & 2.06 [1.30, 2.82]\\
+Levels, Shadow-rate adj. policy rate & 2025:M12 & 2.02 [1.98, 2.06] & 0.40 [0.17, 0.67] & 1.96 [1.20, 2.74]\\
+First differences, EONIA/€STR 3M & 2019:M02 & 1.74 [1.57, 1.92] & 0.72 [-0.06, 1.45] & 1.53 [1.03, 2.13]\\
+First differences, EONIA/€STR 3M & 2020:M02 & 1.73 [1.57, 1.92] & 0.72 [-0.05, 1.40] & 1.48 [0.95, 2.11]\\
+First differences, EONIA/€STR 3M & 2020:M12 & 1.74 [1.58, 1.92] & 0.61 [-0.19, 1.35] & 1.46 [0.95, 2.09]\\
+First differences, EONIA/€STR 3M & 2022:M12 & 1.79 [1.63, 1.97] & 0.70 [-0.05, 1.39] & 1.30 [0.82, 1.86]\\
+First differences, EONIA/€STR 3M & 2025:M12 & 1.87 [1.71, 2.04] & 0.61 [-0.02, 1.23] & 1.31 [0.87, 1.79]\\
+First differences, Shadow-rate adj. policy rate & 2019:M02 & 1.87 [1.71, 2.02] & 0.46 [-0.34, 1.24] & 2.18 [1.45, 2.90]\\
+First differences, Shadow-rate adj. policy rate & 2020:M02 & 1.85 [1.70, 2.01] & 0.50 [-0.29, 1.27] & 2.21 [1.48, 2.92]\\
+First differences, Shadow-rate adj. policy rate & 2020:M12 & 1.87 [1.72, 2.02] & 0.28 [-0.53, 1.07] & 2.17 [1.45, 2.88]\\
+First differences, Shadow-rate adj. policy rate & 2022:M12 & 1.94 [1.77, 2.10] & 0.27 [-0.46, 1.02] & 1.96 [1.23, 2.71]\\
+First differences, Shadow-rate adj. policy rate & 2025:M12 & 2.00 [1.85, 2.17] & 0.36 [-0.35, 1.01] & 1.78 [1.07, 2.58]\\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item \textit{Notes:} 
+\item Prior (mean, s.d.): inflation 2% (0.25), IP growth 0.5% (1), policy rate 2% (0.75), oil USD 70 (50 log points).
+\item Levels specifications: steady state with linear trend in log IP and log HICP (trend slope = long-run growth).
+\item Posterior median, 68\% band in brackets.
+\end{tablenotes}
+\end{threeparttable}}
+\end{table}

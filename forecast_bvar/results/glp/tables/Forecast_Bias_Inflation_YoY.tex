@@ -1,0 +1,28 @@
+\begin{table}[!h]
+\centering
+\caption{\label{tab:fc_bias_yy}Bias (forecast $-$ realised) of year-on-year HICP inflation forecasts}
+\centering
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{
+\fontsize{9}{11}\selectfont
+\begin{threeparttable}
+\begin{tabular}[t]{lcccccc}
+\toprule
+\multicolumn{1}{c}{ } & \multicolumn{6}{c}{Forecast horizon (months)} \\
+\cmidrule(l{3pt}r{3pt}){2-7}
+Model & $h=1$ & $h=3$ & $h=6$ & $h=12$ & $h=24$ & $h=36$\\
+\midrule
+Levels, EONIA/€STR 3M & -0.067 & -0.238 & -0.553 & -1.459 & -2.491 & -2.890\\
+Levels, Shadow-rate adj. policy rate & -0.069 & -0.247 & -0.579 & -1.520 & -2.693 & -3.187\\
+First differences, EONIA/€STR 3M & -0.088 & -0.307 & -0.704 & -1.691 & -2.604 & -3.005\\
+First differences, Shadow-rate adj. policy rate & -0.081 & -0.295 & -0.679 & -1.672 & -2.757 & -3.265\\
+Random walk & -0.007 & -0.021 & -0.058 & -0.154 & -0.618 & -1.384\\
+\midrule
+Number of forecasts & 82 & 80 & 77 & 71 & 59 & 47\\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item \textit{Notes:} 
+\item Expanding-window forecasts, first target month 2019:M03, last data 2025:M12. Point forecast: posterior predictive median. Inflation in percent (log-difference $\times$ 100). Random walk: last observed inflation rate. Predictive density from GLP-BVAR (SOC + DIO priors, hyperparameters by marginal likelihood, COVID scaling).
+\end{tablenotes}
+\end{threeparttable}}
+\end{table}

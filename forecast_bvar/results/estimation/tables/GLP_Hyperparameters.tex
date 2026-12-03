@@ -1,0 +1,41 @@
+\begin{table}[!h]
+\centering
+\caption{\label{tab:fc_hyper}Posterior-mode hyperparameters of the GLP-BVAR at selected forecast origins}
+\centering
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{
+\fontsize{8}{10}\selectfont
+\begin{threeparttable}
+\begin{tabular}[t]{lllllllll}
+\toprule
+Model & Origin & $\lambda$ & $\mu$ & $\delta$ & $s_0$ & $s_1$ & $s_2$ & $\rho$\\
+\midrule
+Levels, EONIA/€STR 3M & 2019:M02 & 0.294 & 0.359 & 0.619 & -- & -- & -- & --\\
+Levels, EONIA/€STR 3M & 2020:M02 & 0.289 & 0.337 & 0.625 & -- & -- & -- & --\\
+Levels, EONIA/€STR 3M & 2020:M12 & 0.286 & 0.363 & 0.639 & 5.802 & 9.815 & 6.148 & 0.659\\
+Levels, EONIA/€STR 3M & 2022:M12 & 0.326 & 0.344 & 0.484 & 5.838 & 10.261 & 2.947 & 0.990\\
+Levels, EONIA/€STR 3M & 2025:M12 & 0.308 & 0.337 & 0.488 & 5.917 & 10.208 & 3.777 & 0.953\\
+Levels, Shadow-rate adj. policy rate & 2019:M02 & 0.227 & 0.170 & 0.564 & -- & -- & -- & --\\
+Levels, Shadow-rate adj. policy rate & 2020:M02 & 0.224 & 0.128 & 0.554 & -- & -- & -- & --\\
+Levels, Shadow-rate adj. policy rate & 2020:M12 & 0.226 & 0.126 & 0.555 & 5.533 & 8.718 & 6.438 & 0.620\\
+Levels, Shadow-rate adj. policy rate & 2022:M12 & 0.266 & 0.084 & 0.507 & 5.551 & 9.028 & 3.139 & 0.990\\
+Levels, Shadow-rate adj. policy rate & 2025:M12 & 0.251 & 0.085 & 0.498 & 5.707 & 9.219 & 4.293 & 0.949\\
+First differences, EONIA/€STR 3M & 2019:M02 & 0.261 & 0.499 & 0.352 & -- & -- & -- & --\\
+First differences, EONIA/€STR 3M & 2020:M02 & 0.255 & 0.471 & 0.350 & -- & -- & -- & --\\
+First differences, EONIA/€STR 3M & 2020:M12 & 0.257 & 0.478 & 0.338 & 5.817 & 10.036 & 6.781 & 0.646\\
+First differences, EONIA/€STR 3M & 2022:M12 & 0.302 & 0.433 & 0.357 & 5.796 & 10.308 & 3.137 & 0.990\\
+First differences, EONIA/€STR 3M & 2025:M12 & 0.304 & 0.385 & 0.350 & 5.886 & 10.332 & 4.077 & 0.952\\
+First differences, Shadow-rate adj. policy rate & 2019:M02 & 0.218 & 0.194 & 0.304 & -- & -- & -- & --\\
+First differences, Shadow-rate adj. policy rate & 2020:M02 & 0.217 & 0.147 & 0.297 & -- & -- & -- & --\\
+First differences, Shadow-rate adj. policy rate & 2020:M12 & 0.205 & 0.152 & 0.300 & 5.439 & 8.602 & 6.710 & 0.611\\
+First differences, Shadow-rate adj. policy rate & 2022:M12 & 0.255 & 0.095 & 0.308 & 5.414 & 8.877 & 3.223 & 0.990\\
+First differences, Shadow-rate adj. policy rate & 2025:M12 & 0.260 & 0.087 & 0.301 & 5.609 & 9.241 & 4.501 & 0.947\\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item \textit{Notes:} 
+\item $\lambda$: Minnesota tightness; $\mu$: sum-of-coefficients; $\delta$: dummy initial observation (Giannone, Lenza \& Primiceri, 2015).
+\item $s_0, s_1, s_2$: volatility scaling in March--May 2020, decaying at rate $\rho$ (Lenza \& Primiceri, 2022); -- = not yet in the sample.
+\item Origin: last month of the estimation sample.
+\end{tablenotes}
+\end{threeparttable}}
+\end{table}

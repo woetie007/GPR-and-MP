@@ -1,0 +1,27 @@
+\begin{table}[!h]
+\centering
+\caption{\label{tab:fc_specs_glp}BVAR(12) forecasting models: GLP-BVAR (SOC + DIO priors, hyperparameters by marginal likelihood, COVID scaling)}
+\centering
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{
+\fontsize{9}{11}\selectfont
+\begin{threeparttable}
+\begin{tabular}[t]{lllllll}
+\toprule
+Model & Variables & Own-lag prior mean & First sample & T (first / last origin) & Median max. root & Draws with root $>1.01$ (\%)\\
+\midrule
+Levels, EONIA/€STR 3M & Log\_IP, Log\_HICP, Log\_Oil, Spliced\_EONIA\_3M & 1, 1, 1, 1 & 2000:M01 & 218 / 300 & 1.0004 & 1.7\\
+Levels, Shadow-rate adj. policy rate & Log\_IP, Log\_HICP, Log\_Oil, True\_Policy\_Rate & 1, 1, 1, 1 & 2000:M01 & 218 / 300 & 1.0009 & 3.4\\
+First differences, EONIA/€STR 3M & df\_IP, df\_HICP, Log\_Oil, Spliced\_EONIA\_3M & 0, 0, 1, 1 & 2000:M01 & 218 / 300 & 0.9914 & 1.2\\
+First differences, Shadow-rate adj. policy rate & df\_IP, df\_HICP, Log\_Oil, True\_Policy\_Rate & 0, 0, 1, 1 & 2000:M01 & 218 / 300 & 1.0009 & 4.1\\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item \textit{Notes:} 
+\item Conjugate Normal-inverse-Wishart Minnesota prior (lag decay 2 in variances) with sum-of-coefficients prior on the level variables and a dummy-initial-observation prior.
+\item Hyperparameters $lambda$, $mu$, $delta$ and the COVID-19 scaling set to their posterior mode at every origin (Giannone, Lenza & Primiceri, 2015; Lenza & Primiceri, 2022).
+\item 4000 independent draws from the posterior at every origin.
+\item Max. root: largest modulus of the companion matrix per posterior draw (median over draws and origins).
+\item Variables are log levels $times$ 100 (Log_), first differences of those (df_) or rates in percent.
+\end{tablenotes}
+\end{threeparttable}}
+\end{table}
