@@ -177,7 +177,7 @@ fan_plot <- function(df, title, hist_from) {
     geom_line(data = actual %>% filter(Date >= hist_from, !is.na(infl_yy)),
               aes(y = infl_yy), color = "black", linewidth = 0.6) +
     geom_hline(yintercept = 2, linetype = "dashed", color = "firebrick") +
-    facet_wrap(~ Label, ncol = 2) +
+    facet_wrap(~ Label, ncol = 2, scales = "free_y") +
     labs(title = title,
          subtitle = sprintf("Data up to %s; median with 68%% and 90%% bands; dashed: 2%% target; %s",
                             format(last_origin, "%Y:M%m"), VARIANTS[[VARIANT]]),
@@ -199,7 +199,7 @@ p_spag <- ggplot(paths36, aes(x = Date, y = Q50, group = Origin)) +
   geom_line(aes(color = as.numeric(Origin)), linewidth = 0.35, alpha = 0.8) +
   geom_line(data = actual %>% filter(Date >= as.Date("2016-01-01"), !is.na(infl_yy)),
             aes(x = Date, y = infl_yy), inherit.aes = FALSE, color = "black", linewidth = 0.9) +
-  facet_wrap(~ Label, ncol = 2) +
+  facet_wrap(~ Label, ncol = 2, scales = "free_y") +
   scale_color_viridis_c(guide = "none") +
   labs(title = "Recursive BVAR inflation forecasts (median paths, 36 months ahead)",
        subtitle = "One line per forecast origin (2019:M02 - 2025:M12, dark to light); black: realised",
@@ -215,7 +215,7 @@ p_hstep <- ggplot(hstep, aes(x = Date)) +
   geom_line(data = actual %>% filter(Date >= FIRST_TARGET, !is.na(infl_yy)),
             aes(y = infl_yy, linetype = "Realised"), color = "black", linewidth = 0.8) +
   geom_line(aes(y = Q50, color = Label), linewidth = 0.6) +
-  facet_wrap(~ HLab, ncol = 2) +
+  facet_wrap(~ HLab, ncol = 2, scales = "free_y") +
   scale_color_manual(values = model_cols) +
   labs(title = "h-month-ahead forecasts of year-on-year inflation",
        x = NULL, y = "Year-on-year HICP inflation (%)", linetype = NULL) +

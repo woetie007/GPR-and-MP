@@ -1,0 +1,28 @@
+\begin{table}[!h]
+\centering
+\caption{\label{tab:fc_rmse_yy}RMSE of year-on-year HICP inflation forecasts}
+\centering
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{
+\fontsize{9}{11}\selectfont
+\begin{threeparttable}
+\begin{tabular}[t]{lcccccc}
+\toprule
+\multicolumn{1}{c}{ } & \multicolumn{6}{c}{Forecast horizon (months)} \\
+\cmidrule(l{3pt}r{3pt}){2-7}
+Model & $h=1$ & $h=3$ & $h=6$ & $h=12$ & $h=24$ & $h=36$\\
+\midrule
+Levels, EONIA/€STR 3M & 0.349 & 0.801 & 1.538 & 3.797 & 7.175 & 12.281\\
+Levels, Shadow-rate adj. policy rate & 0.363 & 0.844 & 1.706 & 4.429 & 9.638 & 21.265\\
+First differences, EONIA/€STR 3M & 0.351 & 0.801 & 1.483 & 3.206 & 3.902 & 4.300\\
+First differences, Shadow-rate adj. policy rate & 0.359 & 0.806 & 1.515 & 3.293 & 4.098 & 4.540\\
+Random walk & 0.454 & 1.055 & 1.908 & 3.465 & 5.252 & 5.433\\
+\midrule
+Number of forecasts & 82 & 80 & 77 & 71 & 59 & 47\\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item \textit{Notes:} 
+\item Expanding-window forecasts, first target month 2019:M03, last data 2025:M12. Point forecast: posterior predictive median. Inflation in percent (log-difference $\times$ 100). Random walk: last observed inflation rate. Predictive density from all posterior draws.
+\end{tablenotes}
+\end{threeparttable}}
+\end{table}

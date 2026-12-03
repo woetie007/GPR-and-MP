@@ -52,6 +52,7 @@ if (!isTRUE(l10n_info()$`UTF-8`) && .Platform$OS.type != "windows") {
 # Configuration
 #==========================================
 QUICK        <- get_flag("--quick")
+REPORT_ONLY  <- get_flag("--report-only")   # rebuild tables/figures from saved forecasts
 LAGS         <- as.integer(get_value("--lags", "12"))
 LAMBDA1      <- as.numeric(get_value("--lambda1", "0.2"))   # overall tightness
 LAMBDA3      <- as.numeric(get_value("--lambda3", "1"))     # lag decay
@@ -200,47 +201,54 @@ run_origin <- function(job) {
                          Stable_draws = length(stable), Draws = nd))
 }
 
-#==========================================
-# Run all specs x origins in parallel
-#==========================================
-jobs <- list()
-for (s in specs) for (k in seq_along(origins)) {
-  jobs[[length(jobs) + 1]] <- list(spec = s, origin = origins[k], seed = s$seed + k)
-}
-message(sprintf("BVAR(%d) forecasts: %d specs x %d origins (%s to %s), horizon %d, %d cores",
-                LAGS, length(specs), length(origins), format(min(origins), "%Y-%m"),
-                format(max(origins), "%Y-%m"), HORIZON, N_CORES))
-message(sprintf("Gibbs: burn-in %d, %d saved draws (thin %d)", BURNIN, NDRAWS, THIN))
-t0 <- Sys.time()
-
-if (N_CORES > 1) {
-  cl <- parallel::makeCluster(N_CORES)
-  parallel::clusterExport(cl, c("FC_DIR", "data", "LAGS", "LAMBDA1", "LAMBDA3", "NDRAWS",
-                                "BURNIN", "THIN", "HORIZON", "MIN_STABLE"))
-  parallel::clusterEvalQ(cl, {
-    suppressPackageStartupMessages({ library(dplyr); library(tidyr) })
-    source(file.path(FC_DIR, "bvar_forecast_functions.R"), encoding = "UTF-8")
-    NULL
-  })
-  res <- parallel::parLapplyLB(cl, jobs, run_origin)
-  parallel::stopCluster(cl)
+if (REPORT_ONLY) {
+  message("Report only: reading saved forecasts from ", dirs$data)
+  forecasts   <- readRDS(file.path(dirs$data, "forecasts_all.rds"))
+  diagnostics <- read_csv(file.path(dirs$data, "estimation_diagnostics.csv"), show_col_types = FALSE)
+  origins     <- sort(unique(forecasts$Origin))
+  t0 <- Sys.time()
 } else {
-  res <- lapply(jobs, run_origin)
+#==========================================
+  # Run all specs x origins in parallel
+  #==========================================
+  jobs <- list()
+  for (s in specs) for (k in seq_along(origins)) {
+    jobs[[length(jobs) + 1]] <- list(spec = s, origin = origins[k], seed = s$seed + k)
+  }
+  message(sprintf("BVAR(%d) forecasts: %d specs x %d origins (%s to %s), horizon %d, %d cores",
+                  LAGS, length(specs), length(origins), format(min(origins), "%Y-%m"),
+                  format(max(origins), "%Y-%m"), HORIZON, N_CORES))
+  message(sprintf("Gibbs: burn-in %d, %d saved draws (thin %d)", BURNIN, NDRAWS, THIN))
+  t0 <- Sys.time()
+  
+  if (N_CORES > 1) {
+    cl <- parallel::makeCluster(N_CORES)
+    parallel::clusterExport(cl, c("FC_DIR", "data", "LAGS", "LAMBDA1", "LAMBDA3", "NDRAWS",
+                                  "BURNIN", "THIN", "HORIZON", "MIN_STABLE"))
+    parallel::clusterEvalQ(cl, {
+      suppressPackageStartupMessages({ library(dplyr); library(tidyr) })
+      source(file.path(FC_DIR, "bvar_forecast_functions.R"), encoding = "UTF-8")
+      NULL
+    })
+    res <- parallel::parLapplyLB(cl, jobs, run_origin)
+    parallel::stopCluster(cl)
+  } else {
+    res <- lapply(jobs, run_origin)
+  }
+  message(sprintf("Estimation finished in %.1f min",
+                  as.numeric(difftime(Sys.time(), t0, units = "mins"))))
+  
+  forecasts <- bind_rows(lapply(res, `[[`, "forecast")) %>%
+    left_join(bind_rows(lapply(specs, function(s)
+      data.frame(Spec = s$id, Label = s$label, Transformation = s$trans,
+                 Rate = rate_labels[[s$rate]]))), by = "Spec")
+  diagnostics <- bind_rows(lapply(res, `[[`, "diag"))
+  saveRDS(forecasts, file.path(dirs$data, "forecasts_all.rds"))
+  write_csv(forecasts %>% filter(Variable %in% c("Inflation y/y", "Inflation m/m")),
+            file.path(dirs$data, "inflation_forecasts.csv.gz"))
+  write_csv(diagnostics, file.path(dirs$data, "estimation_diagnostics.csv"))
+  write_csv(actual, file.path(dirs$data, "realised_inflation.csv"))
 }
-message(sprintf("Estimation finished in %.1f min",
-                as.numeric(difftime(Sys.time(), t0, units = "mins"))))
-
-forecasts <- bind_rows(lapply(res, `[[`, "forecast")) %>%
-  left_join(bind_rows(lapply(specs, function(s)
-    data.frame(Spec = s$id, Label = s$label, Transformation = s$trans,
-               Rate = rate_labels[[s$rate]]))), by = "Spec")
-diagnostics <- bind_rows(lapply(res, `[[`, "diag"))
-
-saveRDS(forecasts, file.path(dirs$data, "forecasts_all.rds"))
-write_csv(forecasts %>% filter(Variable %in% c("Inflation y/y", "Inflation m/m")),
-          file.path(dirs$data, "inflation_forecasts.csv.gz"))
-write_csv(diagnostics, file.path(dirs$data, "estimation_diagnostics.csv"))
-write_csv(actual, file.path(dirs$data, "realised_inflation.csv"))
 
 #==========================================
 # Report: once with all posterior draws, once with non-explosive draws only

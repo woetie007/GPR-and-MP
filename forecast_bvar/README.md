@@ -6,6 +6,7 @@ Bayesian VAR, separate from the thesis pipeline.
 ```bash
 Rscript forecast_bvar/run_forecast.R            # full run (~1 hour on 4 cores)
 Rscript forecast_bvar/run_forecast.R --quick    # quick test: few draws, 4 origins
+Rscript forecast_bvar/run_forecast.R --report-only   # rebuild tables/figures from saved forecasts
 ```
 
 ## Models
@@ -66,7 +67,8 @@ Each folder contains:
 `data/` has the forecasts of every specification and origin (`forecasts_all.rds`:
 all variables, quantiles 5/16/50/84/95 and the mean, per horizon;
 `inflation_forecasts.csv.gz`: inflation only), estimation diagnostics per
-origin, and realised inflation.
+origin, and realised inflation. The two forecast files (about 90 MB) are not
+kept in git; a full run recreates them.
 
 The LaTeX tables need the packages in `results/latex_preamble.tex` of the main
 project.

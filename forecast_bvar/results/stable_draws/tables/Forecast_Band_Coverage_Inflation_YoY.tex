@@ -1,0 +1,23 @@
+\begin{table}[!h]
+\centering
+\caption{\label{tab:fc_coverage}Coverage of the 68\% / 90\% predictive bands, year-on-year inflation (\%)}
+\centering
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{
+\fontsize{9}{11}\selectfont
+\begin{threeparttable}
+\begin{tabular}[t]{lcccccc}
+\toprule
+Model & $h=1$ & $h=3$ & $h=6$ & $h=12$ & $h=24$ & $h=36$\\
+\midrule
+Levels, EONIA/€STR 3M & 73 / 87 & 56 / 76 & 61 / 76 & 50 / 67 & 43 / 52 & 26 / 48\\
+Levels, Shadow-rate adj. policy rate & 74 / 84 & 57 / 76 & 58 / 72 & 44 / 60 & 16 / 41 & 18 / 38\\
+First differences, EONIA/€STR 3M & 67 / 79 & 54 / 74 & 60 / 73 & 49 / 68 & 46 / 56 & 38 / 57\\
+First differences, Shadow-rate adj. policy rate & 65 / 80 & 51 / 75 & 62 / 71 & 55 / 66 & 42 / 54 & 36 / 55\\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\item \textit{Notes:} 
+\item Share of realised inflation rates inside the 68\% and 90\% predictive bands; nominal 68 / 90.
+\end{tablenotes}
+\end{threeparttable}}
+\end{table}
