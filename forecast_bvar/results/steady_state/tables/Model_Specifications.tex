@@ -18,10 +18,10 @@ First differences, Shadow-rate adj. policy rate & df\_IP, df\_HICP, Log\_Oil, Tr
 \begin{tablenotes}
 \item \textit{Notes:} 
 \item Steady-state BVAR (Villani, 2009): VAR(12) in deviations from the steady state; Minnesota tightness and COVID-19 scaling from the GLP-BVAR at the same origin.
-\item Steady-state prior: inflation 2% p.a. (s.d. 0.25), IP growth 0.5% (s.d. 1), policy rate 2% (s.d. 0.75); levels specifications with a linear trend in log IP and log HICP.
-\item Gibbs sampler: 2000 burn-in, 4000 saved draws (every 2-th).
+\item Steady-state prior: inflation 2\% p.a. (s.d. 0.25), IP growth 0.5\% (s.d. 1), policy rate 2\% (s.d. 0.75); levels specifications with a linear trend in log IP and log HICP.
+\item Gibbs sampler: 2000 burn-in, 4000 saved draws, thinning 2.
 \item Max. root: largest modulus of the companion matrix per posterior draw (median over draws and origins).
-\item Variables are log levels $times$ 100 (Log_), first differences of those (df_) or rates in percent.
+\item Variables are log levels $\times$ 100 (Log\_), first differences of those (df\_) or rates in percent.
 \end{tablenotes}
 \end{threeparttable}}
 \end{table}

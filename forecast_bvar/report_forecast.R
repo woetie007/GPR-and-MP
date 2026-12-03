@@ -148,13 +148,13 @@ spec_tab <- bind_rows(lapply(specs, function(s) {
 }))
 model_note <- if (VARIANT == "glp") c(
   "Conjugate Normal-inverse-Wishart Minnesota prior (lag decay 2 in variances) with sum-of-coefficients prior on the level variables and a dummy-initial-observation prior.",
-  "Hyperparameters $\\lambda$, $\\mu$, $\\delta$ and the COVID-19 scaling set to their posterior mode at every origin (Giannone, Lenza \\& Primiceri, 2015; Lenza \\& Primiceri, 2022).",
+  "Hyperparameters $\\\\lambda$, $\\\\mu$, $\\\\delta$ and the COVID-19 scaling set to their posterior mode at every origin (Giannone, Lenza \\\\& Primiceri, 2015; Lenza \\\\& Primiceri, 2022).",
   sprintf("%d independent draws from the posterior at every origin.", NDRAWS)
 ) else c(
   "Steady-state BVAR (Villani, 2009): VAR(12) in deviations from the steady state; Minnesota tightness and COVID-19 scaling from the GLP-BVAR at the same origin.",
-  sprintf("Steady-state prior: inflation %.2g%% p.a. (s.d. %.2g), IP growth %.2g%% (s.d. %.2g), policy rate %.2g%% (s.d. %.2g); levels specifications with a linear trend in log IP and log HICP.",
+  sprintf("Steady-state prior: inflation %.2g\\\\%% p.a. (s.d. %.2g), IP growth %.2g\\\\%% (s.d. %.2g), policy rate %.2g\\\\%% (s.d. %.2g); levels specifications with a linear trend in log IP and log HICP.",
           SS$infl, SS$infl_sd, SS$ip, SS$ip_sd, SS$rate, SS$rate_sd),
-  sprintf("Gibbs sampler: %d burn-in, %d saved draws (every %d-th).", SS_BURNIN, NDRAWS, SS_THIN)
+  sprintf("Gibbs sampler: %d burn-in, %d saved draws, thinning %d.", SS_BURNIN, NDRAWS, SS_THIN)
 )
 save_tex(
   kbl(spec_tab, format = "latex", booktabs = TRUE, escape = FALSE, linesep = "",
@@ -163,7 +163,7 @@ save_tex(
     kable_styling(latex_options = c("hold_position", "scale_down"), font_size = 9) %>%
     footnote(general = c(model_note,
       "Max. root: largest modulus of the companion matrix per posterior draw (median over draws and origins).",
-      "Variables are log levels $\\times$ 100 (Log\\_), first differences of those (df\\_) or rates in percent."),
+      "Variables are log levels $\\\\times$ 100 (Log\\\\_), first differences of those (df\\\\_) or rates in percent."),
       escape = FALSE, general_title = "Notes:", threeparttable = TRUE),
   "Model_Specifications")
 
